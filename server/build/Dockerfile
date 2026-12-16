@@ -12,6 +12,8 @@ SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 # e.g. https://releases.mattermost.com/9.7.1/mattermost-9.7.1-linux-amd64.tar.gz
 ARG MM_PACKAGE="https://latest.mattermost.com/mattermost-enterprise-linux"
 
+COPY --from=dist mattermost-* /tmp
+
 RUN apk add --no-cache curl
 
 # static has no glibc, so it is installed here.
